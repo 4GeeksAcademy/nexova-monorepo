@@ -18,24 +18,24 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="servicios" className="border-y border-white/10 bg-slate-900/50 py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl font-black text-white sm:text-4xl">
+    <section id="servicios" className="border-t border-line py-16 sm:py-20">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        <h2 className="title text-2xl sm:text-3xl">
           Nuestros servicios principales
         </h2>
-        <p className="mt-4 max-w-3xl text-slate-300">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
           Disenamos soluciones integrales para medianas empresas de tecnologia,
           retail y servicios financieros que necesitan externalizar y optimizar
           su gestion de talento.
         </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {services.map((service) => (
             <article
               key={service.title}
-              className="rounded-2xl border border-teal-300/15 bg-slate-900/70 p-6"
+              className="card"
             >
-              <h3 className="text-xl font-semibold text-teal-100">{service.title}</h3>
-              <p className="mt-3 text-slate-300">{service.description}</p>
+              <h3 className="text-base font-semibold">{service.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{service.description}</p>
             </article>
           ))}
         </div>

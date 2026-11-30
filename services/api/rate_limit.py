@@ -74,6 +74,7 @@ login_failures = RateLimiter(int(os.environ.get("AUTH_MAX_FAILED_LOGINS", "5")),
 reset_requests = RateLimiter(int(os.environ.get("AUTH_MAX_RESET_REQUESTS", "3")), _WINDOW)
 reset_attempts = RateLimiter(10, _WINDOW)  # tokens de reset probados por IP
 password_changes = RateLimiter(5, _WINDOW)  # contraseña actual incorrecta por usuario
+federated_requests = RateLimiter(int(os.environ.get("AUTH_MAX_FEDERATED_REQUESTS", "600")), _WINDOW)  # OAuth por IP (la del proxy)
 
 
 def client_ip(request: Request) -> str:
@@ -148,5 +149,5 @@ def enforce_llm_budget(scope: str, user_id: str) -> None:
 
 def all_limiters() -> tuple[RateLimiter, ...]:
     """Todos los limitadores del proceso (los tests los vacían entre casos)."""
-    return (login_failures, reset_requests, reset_attempts, password_changes,
+    return (login_failures, reset_requests, reset_attempts, password_changes, federated_requests,
             llm_per_minute, llm_per_day, chat_turns, rfp_jobs)

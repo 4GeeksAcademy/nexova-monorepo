@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { Manrope, Merriweather } from "next/font/google";
+import { Geist_Mono, Geist_Pixel } from "next/font/google";
+import { ThemeToggle } from "./components/theme/ThemeToggle";
+import { THEME_SCRIPT } from "./components/theme/theme";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
-const merriweather = Merriweather({
-  variable: "--font-merriweather",
-  weight: ["700", "900"],
+const geistPixel = Geist_Pixel({
+  variable: "--font-geist-pixel",
+  weight: "400",
   subsets: ["latin"],
+  // Next no tiene métricas para ajustar una fuente de reserva de esta familia.
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -31,9 +35,16 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${manrope.variable} ${merriweather.variable} h-full antialiased`}
+      className={`${geistMono.variable} ${geistPixel.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ThemeToggle />
+      </body>
     </html>
   );
 }

@@ -267,7 +267,9 @@ class User(BaseModel):
 
     id: str
     email: EmailStr
-    hashed_password: str
+    # `None` = cuenta sin contraseña: no puede entrar por el método tradicional ni
+    # desvincular su único proveedor externo hasta que cree una (reset de contraseña).
+    hashed_password: str | None = None
     is_active: bool = True
     # Código del rol (eje de capacidad). Independiente de `department_id` (eje de alcance de datos).
     role: str = Role.USER.value
@@ -278,6 +280,9 @@ class User(BaseModel):
     # El agente de soporte solo le muestra tickets de esa empresa; `None` en un usuario
     # externo = sin acceso a tickets (ver `agent/guardrails/tenancy.py`).
     client_company: str | None = None
+    # `"candidate"` = alta por el portal de candidatos. Solo estas cuentas pueden usar
+    # autenticación federada (ver `federated/`).
+    audience: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -43,6 +43,7 @@ from agent.graph import get_agent_graph
 from app.routers import incidents
 from chat import router as chat
 from database import create_db_and_tables
+from federated import router as federated
 from http_security import allowed_origins, docs_enabled, security_headers
 from knowledge import router as knowledge
 from models import HealthResponse
@@ -246,6 +247,8 @@ app.include_router(users.router)
 for _rbac_router in rbac.routers:
     app.include_router(_rbac_router)
 app.include_router(profiles.router)
+for _federated_router in federated.routers:
+    app.include_router(_federated_router)
 app.include_router(incidents.router)
 if incident_manager is not None:
     app.include_router(incident_manager.router)

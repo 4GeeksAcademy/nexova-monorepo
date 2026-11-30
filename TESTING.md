@@ -207,3 +207,15 @@ detectada. El cambio se revirtió.
 
 **Fuera de alcance:** `mcps/nexova-tools/tests` es otro proyecto `uv` con su propio entorno y no
 se ejecuta con `--project services/api`.
+
+## 6. Autenticación federada (`tests/auth/test_federated.py`)
+
+```bash
+uv run --project services/api pytest tests/auth/test_federated.py -v
+```
+
+LinkedIn se sustituye por el proveedor simulado o por un transporte HTTP falso; vínculos,
+auditoría y usuarios van a `tmp_path`. Cubre: rechazo sin crear cuenta (aunque coincida el
+email), vinculación solo con sesión de candidato, unicidad de la identidad (también
+concurrente), `state` y `redirect_uri`, desvinculación con y sin contraseña, paridad de sesión
+y los cuatro eventos de auditoría.

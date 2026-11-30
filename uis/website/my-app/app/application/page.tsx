@@ -34,38 +34,38 @@ const contactSchema = {
 
 export default function ApplicationPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-slate-100">
+    <div className="relative isolate min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
       <BackgroundDecor variant="application" />
 
-      <header className="border-b border-white/10 bg-slate-950/85 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <header className="border-b border-line bg-background/90">
+        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link
             href="/"
-            className="text-sm font-semibold text-teal-200 hover:text-teal-100"
+            className="link py-1 text-sm"
             aria-label="Volver a la pagina principal"
           >
             ← Volver al inicio
           </Link>
-          <p className="text-sm text-slate-300">Nexova Solutions</p>
+          <p className="title text-sm">Nexova Solutions</p>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <section className="mb-10">
-          <h1 className="font-display text-4xl font-black text-white sm:text-5xl">
+          <h1 className="title text-3xl sm:text-4xl">
             Solicitud de servicios
           </h1>
-          <p className="mt-4 max-w-2xl text-slate-300">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
             Comparte los detalles de tu empresa y objetivos. Validaremos tu
             informacion y un consultor te contactara con una propuesta personalizada.
           </p>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl shadow-slate-900/40 sm:p-8">
+        <section className="card sm:p-8">
           <ApplicationForm />
         </section>
       </main>

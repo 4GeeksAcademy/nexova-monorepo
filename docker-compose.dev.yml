@@ -4,6 +4,7 @@
 #
 # Revierte, a propósito, parte del endurecimiento de docker-compose.yml:
 #   - API con --reload y Swagger (/docs) activo.
+#   - LinkedIn simulado en el portal de candidatos (LINKEDIN_MOCK).
 #   - UIs con `next dev` (hot reload).
 #   - Redis y Qdrant publicados SOLO en 127.0.0.1 para scripts locales
 #     (siguen pidiendo REDIS_PASSWORD / QDRANT_API_KEY).
@@ -13,10 +14,13 @@ services:
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     environment:
       - ENABLE_API_DOCS=true
+      # LinkedIn simulado (solo desarrollo).
+      - LINKEDIN_MOCK=true
 
   uis:
     environment:
       - UIS_MODE=development
+      - LINKEDIN_MOCK=true
 
   redis:
     ports:

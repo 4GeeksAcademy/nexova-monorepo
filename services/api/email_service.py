@@ -15,10 +15,12 @@ resend.api_key = os.environ["RESEND_API_KEY"]
 
 FROM_EMAIL = os.environ.get("RESEND_FROM_EMAIL", "onboarding@resend.dev")
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3001")
+# Portal de candidatos (web pública): sus enlaces de reset no deben ir al backoffice.
+CANDIDATE_PORTAL_URL = os.environ.get("CANDIDATE_PORTAL_URL") or "http://localhost:3000/candidate"
 
 
-def send_password_reset_email(to_email: str, token: str) -> None:
-    reset_link = f"{FRONTEND_URL}/reset-password?token={token}"
+def send_password_reset_email(to_email: str, token: str, base_url: str | None = None) -> None:
+    reset_link = f"{(base_url or FRONTEND_URL).rstrip('/')}/reset-password?token={token}"
 
     html = f"""
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">

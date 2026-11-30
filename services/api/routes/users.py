@@ -24,6 +24,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from tinydb import Query, TinyDB
 
 from authz import is_admin, require_admin, role_code
+from federated import store as federated_store
 from models import (
     DeleteResponse,
     Role,
@@ -100,6 +101,7 @@ def create_user_record(
     name: str | None = None,
     phone: str | None = None,
     address: str | None = None,
+    audience: str | None = None,
 ) -> User:
     """Crea `User` + `Profile`. Compartido por el registro público y por `POST /users` (admin)."""
     db, table = _get_table()
@@ -120,6 +122,7 @@ def create_user_record(
             hashed_password=hash_password(password),
             role=role,
             department_id=department_id,
+            audience=audience,
         )
         table.insert(user.model_dump(mode="json"))
     finally:
@@ -309,5 +312,6 @@ def delete_user(user_id: str, current_user: User = Depends(require_admin)) -> De
         db.close()
 
     delete_profile_by_user_id(user_id)
+    federated_store.delete_for_user(user_id)
 
     return DeleteResponse(deleted=True)

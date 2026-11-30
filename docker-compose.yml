@@ -38,6 +38,12 @@ services:
       - PASSWORD_RESET_TOKEN_EXPIRE_MINUTES=${PASSWORD_RESET_TOKEN_EXPIRE_MINUTES}
       - RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL}
       - FRONTEND_URL=${FRONTEND_URL}
+      # Autenticación federada (portal de candidatos).
+      - LINKEDIN_CLIENT_ID=${LINKEDIN_CLIENT_ID:-}
+      - LINKEDIN_CLIENT_SECRET=${LINKEDIN_CLIENT_SECRET:-}
+      - OAUTH_REDIRECT_URI=${OAUTH_REDIRECT_URI:-http://localhost:3000/auth/callback/linkedin}
+      - CANDIDATE_PORTAL_URL=${CANDIDATE_PORTAL_URL:-http://localhost:3000/candidate}
+      - LINKEDIN_MOCK=${LINKEDIN_MOCK:-false}
       - DATABASE_URL=${DATABASE_URL}
       - TELEMETRY_SCHEMAS_PATH=/docs/telemetry/event-schemas.json
       - PIPELINES_PATH=/data/pipelines
@@ -237,6 +243,7 @@ services:
       - NEXT_PUBLIC_TELEMETRY_ENDPOINT=${NEXT_PUBLIC_TELEMETRY_ENDPOINT}
       - NEXT_PUBLIC_CHAT_WS_URL=${NEXT_PUBLIC_CHAT_WS_URL:-}
       - UIS_MODE=${UIS_MODE:-production}
+      - LINKEDIN_MOCK=${LINKEDIN_MOCK:-false}
       - WATCHPACK_POLLING=true
       - CHOKIDAR_USEPOLLING=true
     depends_on:

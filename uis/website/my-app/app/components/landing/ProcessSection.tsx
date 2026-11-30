@@ -21,19 +21,19 @@ const processSteps = [
 
 export function ProcessSection() {
   return (
-    <section id="proceso" className="bg-slate-900/60 py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl font-black text-white sm:text-4xl">
+    <section id="proceso" className="border-t border-line py-16 sm:py-20">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        <h2 className="title text-2xl sm:text-3xl">
           Como trabajamos contigo
         </h2>
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {processSteps.map((item) => (
-            <li key={item.step} className="rounded-xl border border-white/10 bg-white/5 p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-200">
+            <li key={item.step} className="card">
+              <p className="eyebrow">
                 {item.step}
               </p>
-              <h3 className="mt-2 text-xl font-semibold text-white">{item.title}</h3>
-              <p className="mt-2 text-slate-300">{item.description}</p>
+              <h3 className="mt-3 text-base font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
             </li>
           ))}
         </ol>
