@@ -2,6 +2,7 @@
 Router: /auth
 
 - POST /auth/register          -> registro público: crea siempre una cuenta externa (`user`, sin departamento).
+- POST /auth/candidates/register -> alta de un candidato (portal de candidatos).
 - POST /auth/login             -> valida credenciales, devuelve un JWT.
 - GET  /auth/me                -> usuario autenticado (email, rol y departamento) + su Profile.
 - POST /auth/forgot-password   -> envia (si el usuario existe) un email con link de reset.
@@ -18,7 +19,7 @@ from __future__ import annotations
 
 import logging
 
-from email_service import send_password_reset_email
+from email_service import CANDIDATE_PORTAL_URL, send_password_reset_email
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from models import (
     ChangePasswordRequest,
@@ -27,6 +28,7 @@ from models import (
     MeRead,
     MessageResponse,
     ResetPasswordRequest,
+    Role,
     Token,
     User,
     UserCreate,
@@ -49,8 +51,9 @@ from security import (
 
 from routes.profiles import get_profile_by_user_id
 from routes.telemetry import log_telemetry_event
-from routes.users import get_user_by_email, register_external_user, set_user_password
+from routes.users import create_user_record, get_user_by_email, register_external_user, set_user_password
 from authz import role_code
+from federated.eligibility import CANDIDATE_AUDIENCE, is_candidate
 from rbac import store as rbac_store
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -65,14 +68,31 @@ def register(payload: UserCreate) -> UserRegistered:
     return UserRegistered.model_validate(register_external_user(payload))
 
 
+@router.post("/candidates/register", response_model=UserRegistered, status_code=201)
+def register_candidate(payload: UserCreate) -> UserRegistered:
+    """Alta de candidato por el método tradicional: cuenta externa marcada como `candidate`."""
+    user = create_user_record(
+        email=str(payload.email),
+        password=payload.password,
+        role=Role.USER.value,
+        department_id=None,
+        name=payload.name,
+        phone=payload.phone,
+        address=payload.address,
+        audience=CANDIDATE_AUDIENCE,
+    )
+    return UserRegistered.model_validate(user)
+
+
 @router.post("/login", response_model=Token)
 def login(payload: LoginRequest, request: Request) -> Token:
     key = f"login:{client_ip(request)}:{payload.email.strip().lower()}"
     login_failures.check(key)
     user = get_user_by_email(payload.email)
     # bcrypt también para emails inexistentes: mismo tiempo de respuesta.
-    password_ok = verify_password(payload.password, user.hashed_password if user else DUMMY_PASSWORD_HASH)
-    if user is None or not password_ok:
+    stored_hash = user.hashed_password if user else None
+    password_ok = verify_password(payload.password, stored_hash or DUMMY_PASSWORD_HASH)
+    if user is None or stored_hash is None or not password_ok:
         login_failures.hit(key)
         log_telemetry_event(
             "login_failed",
@@ -144,7 +164,10 @@ def forgot_password(payload: ForgotPasswordRequest, request: Request) -> Message
     if user is not None and user.is_active:
         token = create_reset_token(user.id)
         try:
-            send_password_reset_email(user.email, token)
+            if is_candidate(user):
+                send_password_reset_email(user.email, token, base_url=CANDIDATE_PORTAL_URL)
+            else:
+                send_password_reset_email(user.email, token)
         except Exception:
             # Un fallo del proveedor de email no debe filtrar si el usuario existe
             # ni tumbar la petición: se registra y se responde igual que siempre.
@@ -196,6 +219,11 @@ def change_password(
 ) -> MessageResponse:
     key = f"change:{current_user.id}"
     password_changes.check(key)
+    if current_user.hashed_password is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Tu cuenta aún no tiene contraseña. Créala con «¿Olvidaste tu contraseña?».",
+        )
     if not verify_password(payload.current_password, current_user.hashed_password):
         password_changes.hit(key)
         raise HTTPException(
