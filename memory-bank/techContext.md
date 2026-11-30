@@ -92,6 +92,13 @@
   - **Salida del modelo hacia tools.** Contrato Pydantic cerrado (`extra="forbid"`), sin coerción silenciosa; si no valida, respaldo determinista.
   - **Registro de decisiones.** `agent/audit.py` (JSONL `AGENT_DECISION_LOG`): qué hizo y por qué cada corrida del agente, sin texto del usuario (hash y longitud).
   - **Secretos.** `scripts/security/secret_scan.py` es el chequeo reproducible (lo ejecuta `tests/security/test_no_hardcoded_secrets.py`).
+- Autenticación federada (ver `docs/security/federated-auth.md`):
+  - **Solo candidatos y solo cuentas vinculadas.** `User.audience="candidate"`; el login federado busca por (`provider`, `sub`), nunca por email, y no escribe usuarios. La sesión es el mismo JWT del login tradicional.
+  - **OAuth.** `state` de un uso ligado a intención, `redirect_uri` (lista blanca `OAUTH_REDIRECT_URI`), cookie HttpOnly que gestiona el proxy de la web y usuario al vincular. No se guardan tokens del proveedor.
+  - **Persistencia.** Vínculos en TinyDB y auditoría JSONL en `services/api/data/federated/` (fuera de git); `state` en memoria (un proceso de uvicorn).
+  - **Desarrollo.** `LINKEDIN_MOCK=true` solo en localhost (`docker-compose.dev.yml`).
+  - **Web pública.** Además de la landing, aloja el portal de candidatos y sus proxies en `app/api/candidate/[...path]`.
+- UI de la web pública: modo claro/oscuro con `<html data-theme>` (script previo al pintado en `layout.tsx`, preferencia en `localStorage`, por defecto la del sistema) y paleta neutra en grises (`hover` sutil, enlaces subrayados); los colores se usan siempre por token, nunca con la paleta directa de Tailwind. Tokens y clases compartidas (`title`, `eyebrow`, `card`, `btn`, `input`, `link`) en `app/globals.css`; fuentes `Geist_Pixel` (solo peso 400) y `Geist_Mono` con `next/font/google`. El backoffice mantiene su propio estilo.
 
 ## Restricciones técnicas
 - Dependencia obligatoria de variable de entorno para URL de API; sin configuración no funciona la integración.

@@ -9,32 +9,37 @@ const navItems = [
 
 export function LandingHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-background/90 backdrop-blur">
       <nav
-        className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+        className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6"
         aria-label="Principal"
       >
         <a href="#inicio" className="flex items-center gap-3" aria-label="Nexova Solutions inicio">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-teal-400/20 text-teal-200">
+          <span className="title inline-flex h-9 w-9 items-center justify-center rounded-md bg-foreground text-sm text-background">
             NS
           </span>
-          <span className="text-lg font-semibold tracking-tight">Nexova Solutions</span>
+          <span className="title text-lg">Nexova Solutions</span>
         </a>
-        <ul className="hidden items-center gap-8 text-sm font-medium md:flex">
+        <ul className="order-last flex w-full gap-1 overflow-x-auto text-sm text-muted lg:order-none lg:w-auto">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className="transition hover:text-teal-200">
+              <a href={item.href} className="block rounded-md px-3 py-1.5 transition-colors hover:bg-hover hover:text-foreground">
                 {item.label}
               </a>
             </li>
           ))}
         </ul>
-        <Link
-          href="/application"
-          className="rounded-md bg-teal-400 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-teal-300"
-        >
-          Postularme
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href="/candidate/login" className="link text-sm">
+            Portal de candidatos
+          </Link>
+          <Link
+            href="/application"
+            className="btn btn-primary"
+          >
+            Postularme
+          </Link>
+        </div>
       </nav>
     </header>
   );

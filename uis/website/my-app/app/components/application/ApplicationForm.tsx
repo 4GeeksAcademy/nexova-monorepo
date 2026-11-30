@@ -19,9 +19,7 @@ function hasErrors(errors: FormErrors): boolean {
 }
 
 function inputClass(hasError: boolean): string {
-  const base =
-    "w-full rounded-md border bg-slate-900/80 px-3 py-2 text-slate-100 outline-none transition focus:border-teal-300";
-  return hasError ? `${base} border-red-400` : `${base} border-slate-600`;
+  return hasError ? "input input-error" : "input";
 }
 
 export function ApplicationForm() {
@@ -105,8 +103,8 @@ export function ApplicationForm() {
         id="formStatus"
         className={
           statusMessage
-            ? "mb-6 rounded-md border border-emerald-300/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100"
-            : "mb-6 hidden rounded-md border px-4 py-3 text-sm"
+            ? "mb-6 rounded-lg border border-accent/40 bg-accent-soft px-4 py-3 text-sm text-accent"
+            : "mb-6 hidden rounded-lg border px-4 py-3 text-sm"
         }
         role="status"
         aria-live="polite"
@@ -118,8 +116,8 @@ export function ApplicationForm() {
         id="errorSummary"
         className={
           errorSummary
-            ? "mb-6 rounded-md border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-100"
-            : "mb-6 hidden rounded-md border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-100"
+            ? "mb-6 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
+            : "mb-6 hidden rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
         }
         role="alert"
         aria-live="assertive"
@@ -129,7 +127,7 @@ export function ApplicationForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="fullName" className="mb-2 block text-sm font-medium">
             Nombre completo *
           </label>
           <input
@@ -144,13 +142,13 @@ export function ApplicationForm() {
             aria-invalid={Boolean(errors.fullName)}
             aria-required="true"
           />
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.fullName}
           </p>
         </div>
 
         <div>
-          <label htmlFor="company" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="company" className="mb-2 block text-sm font-medium">
             Empresa *
           </label>
           <input
@@ -165,13 +163,13 @@ export function ApplicationForm() {
             aria-invalid={Boolean(errors.company)}
             aria-required="true"
           />
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.company}
           </p>
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="email" className="mb-2 block text-sm font-medium">
             Email corporativo *
           </label>
           <input
@@ -186,13 +184,13 @@ export function ApplicationForm() {
             aria-invalid={Boolean(errors.email)}
             aria-required="true"
           />
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.email}
           </p>
         </div>
 
         <div>
-          <label htmlFor="phone" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="phone" className="mb-2 block text-sm font-medium">
             Telefono de contacto *
           </label>
           <input
@@ -208,13 +206,13 @@ export function ApplicationForm() {
             aria-invalid={Boolean(errors.phone)}
             aria-required="true"
           />
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.phone}
           </p>
         </div>
 
         <div>
-          <label htmlFor="city" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="city" className="mb-2 block text-sm font-medium">
             Ciudad *
           </label>
           <input
@@ -229,13 +227,13 @@ export function ApplicationForm() {
             aria-invalid={Boolean(errors.city)}
             aria-required="true"
           />
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.city}
           </p>
         </div>
 
         <div>
-          <label htmlFor="country" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="country" className="mb-2 block text-sm font-medium">
             Pais *
           </label>
           <input
@@ -250,13 +248,13 @@ export function ApplicationForm() {
             aria-invalid={Boolean(errors.country)}
             aria-required="true"
           />
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.country}
           </p>
         </div>
 
         <div>
-          <label htmlFor="serviceLine" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="serviceLine" className="mb-2 block text-sm font-medium">
             Servicio de interes *
           </label>
           <select
@@ -275,13 +273,13 @@ export function ApplicationForm() {
             <option value="training">Formacion corporativa</option>
             <option value="full">Solucion integral de talento</option>
           </select>
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.serviceLine}
           </p>
         </div>
 
         <div>
-          <label htmlFor="teamSize" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="teamSize" className="mb-2 block text-sm font-medium">
             Tamano aproximado del equipo *
           </label>
           <select
@@ -300,13 +298,13 @@ export function ApplicationForm() {
             <option value="101-500">101 - 500 personas</option>
             <option value="500+">Mas de 500 personas</option>
           </select>
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.teamSize}
           </p>
         </div>
 
         <div>
-          <label htmlFor="industry" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="industry" className="mb-2 block text-sm font-medium">
             Sector principal *
           </label>
           <select
@@ -325,13 +323,13 @@ export function ApplicationForm() {
             <option value="finance">Servicios financieros</option>
             <option value="other">Otro</option>
           </select>
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.industry}
           </p>
         </div>
 
         <div>
-          <label htmlFor="timeline" className="mb-2 block text-sm font-medium text-slate-100">
+          <label htmlFor="timeline" className="mb-2 block text-sm font-medium">
             Plazo para iniciar *
           </label>
           <select
@@ -350,69 +348,69 @@ export function ApplicationForm() {
             <option value="semester">Este semestre</option>
             <option value="exploring">Aun evaluando opciones</option>
           </select>
-          <p className="mt-1 text-sm text-red-300" aria-live="polite">
+          <p className="mt-1 text-sm text-danger" aria-live="polite">
             {errors.timeline}
           </p>
         </div>
       </div>
 
-      <fieldset className="mt-8 rounded-lg border border-slate-700 p-4">
-        <legend className="px-2 text-sm font-semibold text-slate-100">
+      <fieldset className="mt-8 rounded-lg border border-line p-4">
+        <legend className="px-2 text-sm font-semibold">
           Retos prioritarios (selecciona al menos uno) *
         </legend>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <label className="flex items-center gap-2 text-sm text-slate-200">
+        <div className="mt-2 grid gap-1 sm:grid-cols-2">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
             <input
               type="checkbox"
               name="challenges"
               value="speed"
               checked={formData.challenges.includes("speed")}
               onChange={handleChange}
-              className="h-4 w-4 rounded border-slate-500 bg-slate-900"
+              className="h-4 w-4 shrink-0 accent-accent"
             />
             Reducir tiempo de contratacion
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-200">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
             <input
               type="checkbox"
               name="challenges"
               value="quality"
               checked={formData.challenges.includes("quality")}
               onChange={handleChange}
-              className="h-4 w-4 rounded border-slate-500 bg-slate-900"
+              className="h-4 w-4 shrink-0 accent-accent"
             />
             Mejorar calidad del talento contratado
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-200">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
             <input
               type="checkbox"
               name="challenges"
               value="sla"
               checked={formData.challenges.includes("sla")}
               onChange={handleChange}
-              className="h-4 w-4 rounded border-slate-500 bg-slate-900"
+              className="h-4 w-4 shrink-0 accent-accent"
             />
             Cumplir SLA de soporte al cliente
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-200">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
             <input
               type="checkbox"
               name="challenges"
               value="leadership"
               checked={formData.challenges.includes("leadership")}
               onChange={handleChange}
-              className="h-4 w-4 rounded border-slate-500 bg-slate-900"
+              className="h-4 w-4 shrink-0 accent-accent"
             />
             Fortalecer liderazgo y habilidades blandas
           </label>
         </div>
-        <p className="mt-2 text-sm text-red-300" aria-live="polite">
+        <p className="mt-2 text-sm text-danger" aria-live="polite">
           {errors.challenges}
         </p>
       </fieldset>
 
       <div className="mt-8">
-        <label htmlFor="message" className="mb-2 block text-sm font-medium text-slate-100">
+        <label htmlFor="message" className="mb-2 block text-sm font-medium">
           Describe tu necesidad de talento *
         </label>
         <textarea
@@ -428,16 +426,16 @@ export function ApplicationForm() {
           aria-invalid={Boolean(errors.message)}
           aria-required="true"
         />
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-muted">
           Minimo 80 caracteres para poder disenar una propuesta inicial.
         </p>
-        <p className="mt-1 text-sm text-red-300" aria-live="polite">
+        <p className="mt-1 text-sm text-danger" aria-live="polite">
           {errors.message}
         </p>
       </div>
 
       <div className="mt-8 space-y-3">
-        <label className="flex items-start gap-2 text-sm text-slate-200">
+        <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
           <input
             id="privacy"
             name="privacy"
@@ -445,16 +443,16 @@ export function ApplicationForm() {
             checked={formData.privacy}
             onChange={handleChange}
             onBlur={handleBlur}
-            className="mt-0.5 h-4 w-4 rounded border-slate-500 bg-slate-900"
+            className="mt-1 h-4 w-4 shrink-0 accent-accent"
           />
           Acepto la politica de privacidad y el tratamiento de mis datos para gestionar
           esta solicitud. *
         </label>
-        <p className="text-sm text-red-300" aria-live="polite">
+        <p className="text-sm text-danger" aria-live="polite">
           {errors.privacy}
         </p>
 
-        <label className="flex items-start gap-2 text-sm text-slate-200">
+        <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
           <input
             id="consent"
             name="consent"
@@ -462,19 +460,19 @@ export function ApplicationForm() {
             checked={formData.consent}
             onChange={handleChange}
             onBlur={handleBlur}
-            className="mt-0.5 h-4 w-4 rounded border-slate-500 bg-slate-900"
+            className="mt-1 h-4 w-4 shrink-0 accent-accent"
           />
           Autorizo a Nexova Solutions a contactarme por email o telefono para
           seguimiento comercial. *
         </label>
-        <p className="text-sm text-red-300" aria-live="polite">
+        <p className="text-sm text-danger" aria-live="polite">
           {errors.consent}
         </p>
       </div>
 
       <button
         type="submit"
-        className="mt-10 w-full rounded-md bg-teal-400 px-6 py-3 font-semibold text-slate-900 transition hover:bg-teal-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 sm:w-auto"
+        className="btn btn-primary mt-10 w-full sm:w-auto"
       >
         Enviar solicitud
       </button>
